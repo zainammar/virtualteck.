@@ -39,6 +39,10 @@ body {
     padding: 0 2rem;
 }
 
+.img-1{
+    width:50%;
+    height: auto;
+}
 /* Navigation */
 .navbar {
     position: fixed;
