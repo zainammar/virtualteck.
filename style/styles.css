@@ -554,7 +554,7 @@ section {
 }
 .pricing-grid-2 {
     display: grid;
-    grid-template-columns: auto auto;
+    grid-template-columns:auto auto;
     padding: 10px;
     gap: 2rem;
     margin-top: 3rem;
@@ -1221,6 +1221,25 @@ section {
 @media (max-width: 480px) {
     .container {
         padding: 0 1rem;
+    }
+    
+    section {
+        padding: 4rem 0;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
+@media (max-width: 480px) {
+    .containerx{
+        padding-top:500px;
+
     }
     
     section {
