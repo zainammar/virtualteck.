@@ -1,391 +1,932 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Virtual Teck</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Tech — Web Development Packages</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #f5f2ec;
+    --bg2:      #edeae2;
+    --surface:  #ffffff;
+    --ink:      #1a1612;
+    --ink2:     #4a4540;
+    --muted:    #9a9590;
+    --border:   #ddd9d0;
+    --accent:   #d4521a;
+    --accent2:  #1a52d4;
+    --accent3:  #7a1ad4;
+    --card1bg:  #fff8f5;
+    --card2bg:  #f0f5ff;
+    --card3bg:  #f7f0ff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245,242,236,0.93);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink2);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    background: var(--ink) !important;
+    color: var(--bg) !important;
+    padding: 9px 20px !important;
+    border-radius: 100px !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--accent) !important; }
+
+  @media (max-width: 768px) { .nav-links { display: none; } }
+
+  /* ─── HERO ─── */
+  .hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 96px 32px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 64px 24px 56px; }
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 5px 14px 5px 8px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  .pulse {
+    width: 6px; height: 6px;
+    background: #fff;
+    border-radius: 50%;
+    animation: blink 1.8s ease infinite;
+  }
+
+  @keyframes blink {
+    0%,100% { opacity:1; transform:scale(1); }
+    50%      { opacity:0.4; transform:scale(0.7); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+    border-bottom: 3px solid rgba(212,82,26,0.3);
+  }
+
+  .hero-body {
+    color: var(--ink2);
+    font-size: 1.05rem;
+    line-height: 1.72;
+    margin-bottom: 32px;
+  }
+
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 14px 28px;
+    border-radius: 12px;
+    transition: all 0.25s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: #bf4510; transform: translateY(-2px); box-shadow: 0 12px 32px rgba(212,82,26,0.25); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 14px 28px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    transition: all 0.25s;
+  }
+
+  .btn-outline:hover { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+
+  /* Hero stats */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 20px;
+    transition: transform 0.3s;
+  }
+
+  .stat-card:hover { transform: translateY(-4px); }
+
+  .stat-card:first-child {
+    grid-column: 1 / -1;
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .stat-big {
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-card:first-child .stat-big { color: var(--accent); }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .stat-card:first-child .stat-label { color: #9a9590; }
+
+  /* ─── TRUST BAR ─── */
+  .trust-bar {
+    background: var(--ink);
+    padding: 16px 32px;
+  }
+
+  .trust-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    color: rgba(245,242,236,0.45);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .trust-sep { width: 4px; height: 4px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 32px 0;
+    text-align: center;
+  }
+
+  .section-tag {
+    display: inline-block;
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  .section-header h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 14px;
+  }
+
+  .section-header p {
+    color: var(--ink2);
+    font-size: 1rem;
+    line-height: 1.65;
+    max-width: 520px;
+    margin: 0 auto 56px;
+  }
+
+  /* ─── PRICING GRID ─── */
+  .pricing-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  @media (max-width: 920px) {
+    .pricing-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+  }
+
+  .card {
+    position: relative;
+    border-radius: 24px;
+    padding: 40px 32px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    animation: fadeUp 0.65s ease both;
+  }
+
+  .card:nth-child(1) { animation-delay:0.1s; background:var(--card1bg); --ac:var(--accent); --ar:212,82,26; }
+  .card:nth-child(2) { animation-delay:0.22s; background:var(--card2bg); --ac:var(--accent2); --ar:26,82,212; border-color:rgba(26,82,212,0.25); box-shadow:0 4px 32px rgba(26,82,212,0.06); }
+  .card:nth-child(3) { animation-delay:0.34s; background:var(--card3bg); --ac:var(--accent3); --ar:122,26,212; }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(28px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .card:hover { transform:translateY(-8px); box-shadow:0 24px 56px rgba(0,0,0,0.1); }
+  .card.featured { border-color:rgba(26,82,212,0.4); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--ac);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  .plan-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    background: rgba(var(--ar),0.1);
+    margin-bottom: 16px;
+  }
+
+  .plan-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+
+  .plan-desc {
+    color: var(--ink2);
+    font-size: 0.875rem;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .price {
+    font-weight: 700;
+    font-size: 3.5rem;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .price sup { font-size:1.4rem; vertical-align:super; margin-right:2px; letter-spacing:0; }
+
+  .price-note {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-bottom: 28px;
+  }
+
+  .divider { height:1px; background:var(--border); margin-bottom:24px; }
+
+  .features { list-style:none; margin-bottom:32px; }
+
+  .features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.875rem;
+    color: var(--ink2);
+    margin-bottom: 12px;
+    line-height: 1.45;
+  }
+
+  .chk {
+    width: 18px; height: 18px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--ac);
+    background: rgba(var(--ar),0.1);
+    margin-top: 1px;
+  }
+
+  .cta-btn {
+    display: block;
+    width: 100%;
+    padding: 15px 24px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(var(--ar),0.2);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.25s;
+    background: rgba(var(--ar),0.09);
+    color: var(--ac);
+  }
+
+  .card.featured .cta-btn {
+    background: var(--accent2);
+    color: #fff;
+    border-color: var(--accent2);
+  }
+
+  .cta-btn:hover { opacity:0.85; transform:translateY(-2px); box-shadow:0 8px 20px rgba(var(--ar),0.2); }
+
+  .phone-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid var(--border);
+  }
+
+  .ph-icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: rgba(var(--ar),0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .ph-text { display:flex; flex-direction:column; }
+  .ph-label { font-size:0.62rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); }
+  .ph-number { font-size:0.9rem; font-weight:700; color:var(--ink); letter-spacing:-0.3px; }
+
+  /* ─── WHY US ─── */
+  .why-strip {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 64px 32px;
+  }
+
+  .why-inner { max-width:1200px; margin:0 auto; }
+
+  .why-inner h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+  }
+
+  @media (max-width: 860px) { .why-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .why-grid { grid-template-columns: 1fr; } }
+
+  .why-card {
+    padding: 28px 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    transition: transform 0.3s;
+  }
+
+  .why-card:hover { transform:translateY(-4px); }
+  .why-emoji { font-size:28px; margin-bottom:14px; display:block; }
+  .why-card h3 { font-size:1rem; font-weight:700; margin-bottom:8px; letter-spacing:-0.3px; }
+  .why-card p { font-size:0.85rem; color:var(--ink2); line-height:1.6; }
+
+  /* ─── FAQ ─── */
+  .faq-section { max-width:760px; margin:0 auto; padding:80px 32px; }
+
+  .faq-section h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .faq-item { border-bottom:1px solid var(--border); padding:20px 0; }
+
+  .faq-q {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .faq-q span {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    color: var(--ink2);
+  }
+
+  .faq-a { font-size:0.875rem; color:var(--ink2); line-height:1.7; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 64px 32px 32px;
+  }
+
+  .footer-inner { max-width:1200px; margin:0 auto; }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(245,242,236,0.1);
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 860px) { .footer-top { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .footer-top { grid-template-columns: 1fr; } }
+
+  .footer-logo {
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.3px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer-logo .dot { background: var(--accent); }
+
+  .footer-brand p {
+    font-size: 0.875rem;
+    color: rgba(245,242,236,0.5);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    max-width: 280px;
+  }
+
+  .footer-contact { display:flex; flex-direction:column; gap:8px; }
+
+  .footer-contact a {
+    color: rgba(245,242,236,0.65);
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+
+  .footer-contact a:hover { color: var(--accent); }
+
+  .footer-col h4 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(245,242,236,0.3);
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style:none; }
+  .footer-col ul li { margin-bottom:10px; }
+
+  .footer-col ul li a {
+    color: rgba(245,242,236,0.6);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover { color: var(--bg); }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-bottom p { font-size:0.8rem; color:rgba(245,242,236,0.3); }
+  .footer-bottom p strong { color:rgba(245,242,236,0.55); font-weight:600; }
+
+  .footer-badges { display:flex; gap:10px; }
+
+  .f-badge {
+    background: rgba(245,242,236,0.06);
+    border: 1px solid rgba(245,242,236,0.1);
+    color: rgba(245,242,236,0.4);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+</style>
 </head>
 <body>
-    <style>
-        .img-1{
-    width:50%;
-    height: auto;
-}
-    </style>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-container">
-                <div class="logo">
-                    <span class="img-1"><img class="img-1" src="images/Virtual_Tec_Logo-02.png"></span>
-                    <span class="logo-accent">◆</span>
-            </div>
-            <div class="nav-links">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="#services" class="nav-link">Services</a>
-                <a href="pricing.html" class="nav-link">Pricing</a>
-                <a href="#portfolio" class="nav-link">Portfolio</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#contact" class="nav-link">Contact</a>
-                
-            </div>
-            <button class="menu-toggle" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
 
-    <!-- Hero Section with Image Slider -->
-    <section id="home" class="hero">
-        <div class="hero-slider">
-            <div class="slide active">
-                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80" alt="Technology">
-                <div class="slide-overlay"></div>
-            </div>
-            <div class="slide">
-                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&q=80" alt="Workspace">
-                <div class="slide-overlay"></div>
-            </div>
-            <div class="slide">
-                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1920&q=80" alt="Innovation">
-                <div class="slide-overlay"></div>
-            </div>
-        </div>
-        
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="hero-title">
-                    <span class="title-line">Transforming visions </span>
-                    <span class="title-line">virtually</span>
-                </h1>
-                <p class="hero-subtitle">Innovative solutions for the modern era</p>
-                <div class="hero-buttons">
-                    <a href="pricing.html">
-                    <button class="btn btn-primary">Get Started</button></a>
-                    <a href="pricing.html"> <button class="btn btn-secondary">Learn More</button></a>
-                </div>
-            </div>
-        </div>
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><span class="dot"></span><img src="images/vtlog-march.png" style="width: 120px;"> Virtual Tech</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="tel:+12125550100" class="nav-cta">📞 Free Call</a></li>
+    </ul>
+  </div>
+</nav>
 
-        <div class="slider-controls">
-            <button class="slider-btn prev" aria-label="Previous slide">‹</button>
-            <div class="slider-dots">
-                <span class="dot active" data-slide="0"></span>
-                <span class="dot" data-slide="1"></span>
-                <span class="dot" data-slide="2"></span>
-            </div>
-            <button class="slider-btn next" aria-label="Next slide">›</button>
-        </div>
+<!-- HERO -->
+<section>
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow"><span class="pulse"></span>Now Accepting New Clients</div>
 
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <div class="scroll-line"></div>
-        </div>
-    </section>
-    <section id="services" class="services">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">What We Do</span>
-                <p class="about-text">Virtual Tec is a virtual software house focused on helping businesses create digital solutions. The company offers services that blend design, development, and branding to build strong online presences and digital products.</p>
-            </div>
-        </section>
-    <!-- Services Section -->
-    <section id="services" class="services">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Our Services</h2>
-                <p class="about-text">At Virtual Teck, we help businesses transform ideas into meaningful digital experiences. From visually engaging websites to thoughtful design and strong branding, we focus on creating solutions that communicate clearly, reflect your brand’s personality, and make a lasting impression online.</p>
-            </div>
-            
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                            <line x1="12" y1="22.08" x2="12" y2="12"/>
-                        </svg>
-                    </div>
-                    <h3 class="service-title">Web Development</h3>
-                    <p class="service-description">Building responsive and performant web applications with cutting-edge technologies.</p>
-                    <!-- <a href="#" class="service-link">Explore →</a> -->
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                            <line x1="8" y1="21" x2="16" y2="21"/>
-                            <line x1="12" y1="17" x2="12" y2="21"/>
-                        </svg>
-                    </div>
-                    <h3 class="service-title">Web Apllications</h3>
-                    <p class="service-description">Web applications are programs that run on a web server and are accessed through a web browser. </p>
-                    <!-- They are commonly developed using technologies like HTML, CSS, JavaScript, and backend frameworks such as Python Django, which helps in building secure, scalable, and efficient web applications.
-
-                    If you want it one-line or simpler English, just tell me. -->
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                            <path d="M2 17l10 5 10-5"/>
-                            <path d="M2 12l10 5 10-5"/>
-                        </svg>
-                    </div>
-                    <h3 class="service-title">Brand Strategy</h3>
-                    <p class="service-description">Developing comprehensive brand identities that resonate with your audience.</p>
-                  
-                </div>
-
-    </section>
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Our Work</span>
-                <h2 class="section-title">Recent Projects</h2>
-            </div>
-
-            <div class="portfolio-grid">
-                <div class="portfolio-item large">
-                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Project 1">
-                    <div class="portfolio-overlay">
-                        <div class="portfolio-content">
-                            <h3>Django Applications</h3>
-                            <p>Web Application</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="portfolio-item">
-                    <img src="https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?w=800&q=80" alt="Project 2">
-                    <div class="portfolio-overlay">
-                        <div class="portfolio-content">
-                            <h3>HTML CSS & Java Script </h3>
-                            <p>websites</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="portfolio-item">
-                    <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&q=80" alt="Project 3">
-                    <div class="portfolio-overlay">
-                        <div class="portfolio-content">
-                            <h3>E-commerce Platform</h3>
-                            <p>Django Applications & Wordpress </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="portfolio-item wide">
-                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80" alt="Project 4">
-                    <div class="portfolio-overlay">
-                        <div class="portfolio-content">
-                            <h3>Brand Identity</h3>
-                            <p>Design & Strategy</p>
-                        </div>
-                    </div>
-                </div>
-
-    
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="About Us">
-                    <div class="about-decoration"></div>
-                </div>
-                <div class="about-content">
-                    <span class="section-tag">About Us</span>
-                    <h2 class="about-text">Virtual Tech is a virtual software house built for the modern digital world. We are a team of creative designers, developers, and problem‑solvers.</h2>
-                    <ul class="about-text">
-                        <li>Friendly, modern & collaborative workflow </li>
-                        <li> Design‑driven development approach  </li>
-                        <li> Clear communication & transparency  </li>
-                        <li> Solutions tailored to your business needs </li>
-                    </ul>
-                    <h2 class="about-text">Being virtual allows us to stay flexible, efficient, and globally connected helping us serve clients both locally and worldwide without compromising on quality.</h2>
-                        
-        <!-- Services Section -->
-    <section id="services" class="services">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Our Mission:</span>
-                <!-- <h2 class="section-title">Our Services</h2> -->
-                <p class="about-text">to empower brands with digital solutions that are functional, visually appealing, and future‑ready. We focus on understanding our clients goals and translating them into designs and systems that drive real results.</p>
-            </div>
-            
-            
-        </div>
-    </section>
-                 
-                        
+      <h1>Websites That <em>Work</em> as Hard as You Do</h1>
+      <p class="hero-body">
+        Virtual Tec is a virtual software house focused on helping businesses create digital solutions. just custom code crafted around your goals.
+        <!-- The company offers services that blend design, development, and branding to build strong online presences and digital products.
+        We build fast, clean, conversion-focused websites for businesses that take growth seriously. No bloated page builders, no cookie-cutter templates —  -->
+      </p>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn-primary">View Packages →</a>
+        <a href="+923009279604" class="btn-outline">📞 Free Consult</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-big">150+</div>
+        <div class="stat-label">Websites delivered since 2015</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-big" style="color:var(--accent2)">98%</div>
+        <div class="stat-label">Client satisfaction rate</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-big" style="color:var(--accent3)">14d</div>
+        <div class="stat-label">Average delivery time</div>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- 
-                    <div class="about-stats">
-                        <div class="stat">
-                            <span class="stat-number" data-target="500">0</span>
-                            <span class="stat-label">Projects Completed</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-number" data-target="150">0</span>
-                            <span class="stat-label">Happy Clients</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-number" data-target="50">0</span>
-                            <span class="stat-label">Awards Won</span>
-                        </div>
-                    </div> -->
-                </div>
-            </div>
+TRUST BAR
+<div class="trust-bar">
+  <div class="trust-inner">
+    <span class="trust-item">React &amp; Next.js</span>
+    <span class="trust-sep"></span>
+    <span class="trust-item">E-Commerce</span>
+    <span class="trust-sep"></span>
+    <span class="trust-item">SEO Optimized</span>
+    <span class="trust-sep"></span>
+    <span class="trust-item">Mobile First</span>
+    <span class="trust-sep"></span>
+    <span class="trust-item">WordPress / CMS</span>
+    <span class="trust-sep"></span>
+    <span class="trust-item">Lifetime Support</span>
+  </div>
+</div> -->
+
+<!-- PRICING -->
+<div id="pricing">
+  <div class="section-header">
+    <span class="section-tag">Pricing</span>
+    <h2>Simple, Honest Packages</h2>
+    <p>Three clear options to match where your business is right now. All packages delivered in full — no hidden fees, no forced subscriptions.</p>
+  </div>
+  <div class="pricing-wrap">
+    <div class="pricing-grid">
+
+      <!-- STARTER -->
+      <div class="card">
+        <div class="plan-icon">🚀</div>
+        <div class="plan-name">Starter</div>
+        <p class="plan-desc">Perfect for small businesses and personal brands needing a professional online presence fast.</p>
+        <div class="price"><sup>$20</sup>PKR 8,000</div>
+        <div class="price-note">one-time · delivered in ~7 days</div>
+        <div class="divider"></div>
+        <ul class="features">
+          <li><span class="chk">✓</span> Up to 5 custom pages</li>
+          <li><span class="chk">✓</span> Mobile-responsive design</li>
+          <li><span class="chk">✓</span> Contact form integration</li>
+          <li><span class="chk">✓</span> Contact form integration</li>
+   
+        </ul>
+        <a class="cta-btn" href="+923009279604">Call to Get Started</a>
+        <div class="phone-row">
+          <div class="ph-icon">📞</div>
+          <div class="ph-text">
+            <span class="ph-label">Starter line</span>
+            <span class="ph-number">+923009279604</span>
+          </div>
         </div>
-    </section>
+      </div>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header centered">
-                <span class="section-tag">Get In Touch</span>
-                <h2 class="section-title">Let's Work Together</h2>
-            </div>
+      <!-- BUSINESS -->
+      <div class="card featured">
+        <div class="badge">⭐ Most Popular</div>
+        <div class="plan-icon">🏢</div>
+        <div class="plan-name">Business</div>
+        <p class="plan-desc">For growing companies that need a powerful, content-rich website that drives real results.</p>
+        <div class="price"><sup>$53</sup>PKR
+          15,000</div>
+        <div class="price-note">one-time · delivered in ~14 days</div>
+        <div class="divider"></div>
+        <ul class="features">
+          <li><span class="chk">✓</span> Up to 10 pages</li>
+          <li><span class="chk">✓</span> Mobile-responsive design</li>
+          <li><span class="chk">✓</span> Contact form integration</li>
+          <li><span class="chk">✓</span> 1 months free support</li>
+          <li><span class="chk">✓</span> Also We Give a Link Live Website</li>
+        </ul>
+        <a class="cta-btn" href="+923009279604">Call to Get Started</a>
 
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                                <circle cx="12" cy="10" r="3"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h4>Location</h4>
-                            <p>Edwerd House <br>Karachi Pakistan</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                                <polyline points="22,6 12,13 2,6"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h4>Email</h4>
-                            <p>info@virtualteck.com<br>support@virtualteck.com</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h4>Phone</h4>
-                            <!-- <p>+1 (555) 123-4567<br>+1 (555) 987-6543</p> -->
-                        </div>
-                    </div>
-                </div>
-
-               
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <div class="footer-logo">
-                        <span class="logo-accent">◆</span>
-                        <span class="logo-text">Virtual Teck</span>
-
-                    </div>
-                    <p class="footer-description">Let’s Start Your Project </p>
-                    <p class="footer-description">Have an idea or a project in mind? We’d love to hear from you. 
-                        Whether you’re a startup, a growing business, or an established brand, Virtual Tech is here to help you create digital solutions that stand out. 
-                        Get in touch with us today and let’s bring your vision to life. 
-                         </p>
-                    <div class="social-links">
-                        <a href="#" aria-label="Twitter">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
-                            </svg>
-                        </a>
-                        <a href="#" aria-label="LinkedIn">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                                <rect x="2" y="9" width="4" height="12"/>
-                                <circle cx="4" cy="4" r="2"/>
-                            </svg>
-                        </a>
-                        <a href="#" aria-label="GitHub">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                            </svg>
-                        </a>
-                        <a href="#" aria-label="Dribbble">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <circle cx="12" cy="12" r="10"/>
-                                <path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.5m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32" stroke="currentColor" stroke-width="2" fill="none"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Services</h4>
-                    <ul class="footer-links">
-                        <li><a href="#">Web Development</a></li>
-                        <li><a href="#">Web Applications</a></li>
-                        <li><a href="#">Brand Strategy</a></li>
-                        <li><a href="#">Digital Marketing</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Company</h4>
-                    <ul class="footer-links">
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Our Team</a></li>
-                        <li><a href="#">Careers</a></li>
-                        <li><a href="#">Contact</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Resources</h4>
-                    <ul class="footer-links">
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#">Case Studies</a></li>
-                        <li><a href="#">Documentation</a></li>
-                        <li><a href="#">Support</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 Nexus. All rights reserved.</p>
-                <div class="footer-bottom-links">
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Service</a>
-                    <a href="#">Cookie Policy</a>
-                </div>
-            </div>
+        <div class="phone-row">
+          <div class="ph-icon">📞</div>
+          <div class="ph-text">
+            <span class="ph-label">Business line</span>
+            <span class="ph-number">+923009279604</span>
+          </div>
         </div>
-    </footer>
+      </div>
 
-    <script src="script/script.js"></script>
+      <!-- PRO -->
+      <div class="card">
+        <div class="plan-icon">⚡</div>
+        <div class="plan-name">📱 Social Media Marketing Package
+        </div>
+        <p class="plan-desc">💼 Package Price: </p>
+        <div class="price"><sup>PKR</sup>40,000</div>
+        <div class="price-note">starting · timeline by scope</div>
+        <div class="divider"></div>
+        <ul class="features">
+          <li><span class="chk">✓</span> 📌 Included Services:</li>
+          <li><span class="chk">✓</span> ✔️ 12 High-Quality Social Media Posts</li>
+          <li><span class="chk">✓</span> ✔️ 2 Engaging Videos (Reels/Short Videos)</li>
+          <li><span class="chk">✓</span> ✔️ Creative Designing & Content Writing</li>
+          <li><span class="chk">✓</span> ✔️ Basic Hashtag Strategy</li>
+          <li><span class="chk">✓</span> ✔️ Posting Schedule Planning</li>
+
+        </ul>
+        <a class="cta-btn" href="tel:+12125550103">Call to Get Started</a>
+        <div class="phone-row">
+          <div class="ph-icon">📞</div>
+          <div class="ph-text">
+            <span class="ph-label">Pro line</span>
+            <span class="ph-number">+923009279604</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</div>
+<!-- WHY US
+<div id="why" class="why-strip">
+  <div class="why-inner">
+    <h2>Why Clients Choose DevCraft</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-emoji">⚡</span>
+        <h3>Blazing Fast</h3>
+        <p>At Virtual Teck, we help businesses transform ideas into meaningful digital experiences. From visually engaging websites to thoughtful design and strong branding, we focus on creating solutions that communicate clearly, reflect your brand’s personality, and make a lasting impression online.
+
+          Web Development
+          Building responsive and performant web applications with cutting-edge technologies.
+          
+          Web Apllications
+          Web applications are programs that run on a web server and are accessed through a web browser.
+          
+          </p>
+      </div>
+      <div class="why-card">
+        <span class="why-emoji">🎯</span>
+        <h3>Conversion Focused</h3>
+        <p>Your website isn't a brochure — it's a sales tool. We design every page to turn visitors into customers.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-emoji">🔒</span>
+        <h3>Secure &amp; Reliable</h3>
+        <p>SSL by default, regular security audits, and 99.9% uptime hosting recommendations always included.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-emoji">🤝</span>
+        <h3>Real Support</h3>
+        <p>You get a direct line to your developer — not a ticket queue. We're with you long after launch day.</p>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<!-- FAQ -->
+<div id="faq">
+  <div class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-q">How long does a project take? <span>+</span></div>
+      <div class="faq-a">Starter sites are typically ready in 5–7 business days. Business sites take around 14 days. Pro/custom projects are scoped individually — we'll give you a clear timeline on your first call.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do I need to provide content and images? <span>+</span></div>
+      <div class="faq-a">Ideally yes, but we can help. We offer copywriting assistance and access to premium stock photography. Just let us know what you have ready when you call.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What happens after the free support period? <span>+</span></div>
+      <div class="faq-a">We offer affordable monthly maintenance plans starting at $49/mo, covering updates, backups, and minor edits. Completely optional — your site is fully yours to manage independently.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I upgrade my package later? <span>+</span></div>
+      <div class="faq-a">Absolutely. Many clients start with Starter and upgrade to Business as they grow. We credit a portion of your original investment toward the upgrade.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do you work with clients outside the US? <span>+</span></div>
+      <div class="faq-a">Yes! We work with clients worldwide via call, email, and video conference. We accept international payments through Stripe and Wise.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo"><span class="dot"></span>Virtual Tech</div>
+        <p>We build fast, beautiful websites for businesses that want to grow online. Based in New York, working worldwide since 2015.</p>
+        <div class="footer-contact">
+          <a href="tel:+12125550100">📞 +923009279604</a>
+          <a href="mailto:hello@devcraft.studio">✉️ info@virtualteck.com</a>
+          <a href="#">📍 New York, NY 10001</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Web Design</a></li>
+          <li><a href="#">Web Development</a></li>
+          <li><a href="#">E-Commerce</a></li>
+          <li><a href="#">SEO Services</a></li>
+          <li><a href="#">Maintenance</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Work</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Refund Policy</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <strong>Virtual Tech</strong>. All rights reserved.</p>
+      <div class="footer-badges">
+        <span class="f-badge">Google Partner</span>
+        <span class="f-badge">SSL Secured</span>
+        <span class="f-badge">GDPR Ready</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
